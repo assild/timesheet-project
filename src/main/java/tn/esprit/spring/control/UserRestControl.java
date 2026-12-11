@@ -3,7 +3,6 @@ package tn.esprit.spring.control;
 import java.util.Date;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import tn.esprit.spring.entities.User;
@@ -14,9 +13,11 @@ import tn.esprit.spring.services.IUserService;
 @RequestMapping("/user")
 public class UserRestControl {
 
-	@Autowired 
-	IUserService userService; 
-
+	
+	private final IUserService userService; 
+	public UserRestControl(IUserService userService) {
+    this.userService = userService;
+}
 	
 	// URL : http://localhost:????/????/????/retrieve-all-users
 	@GetMapping("/retrieve-all-users")
